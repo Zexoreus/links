@@ -551,3 +551,4 @@ body {
 .lost h1 { margin: 10px 0 6px; font-size: 1.9rem; }
 .lost p { margin: 0 auto 24px; max-width: 28ch; color: var(--text-soft); line-height: 1.45; }
 .lost .btn { max-width: 280px; margin: 0 auto; }
+.b-throne    { --brand: #ffb84d; --tile: linear-gradient(135deg, #ffcf5c, #ff7a59); }

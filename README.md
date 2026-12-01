@@ -30,4 +30,5 @@ Each one forwards to the page and tags the visit in GoatCounter's "Top referrers
 | Twitter AD | zex.dog/ad | After Dark |
 | Bluesky | zex.dog/bsky | After Dark |
 | Telegram | zex.dog/tg | After Dark |
+| Throne wishlist | zex.dog/treats | throne.com/zexoreus |
 | QR code (zex.dog/qr) | – | After Dark |
