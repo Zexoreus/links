@@ -16,3 +16,18 @@ GoatCounter: https://zexoreus.goatcounter.com
 ## Cache busting
 After changing `assets/style.css` or `assets/site.js`, bump the `?v=` value on their
 `<link>`/`<script>` tags in both pages so phones don't keep the old copy.
+
+## Short links (for tracking where visitors come from)
+Each one forwards to the page and tags the visit in GoatCounter's "Top referrers".
+
+| Use on | Link | Goes to |
+|---|---|---|
+| YouTube | zex.dog/yt | main page |
+| TikTok | zex.dog/tt | main page |
+| Instagram | zex.dog/ig | main page |
+| Twitter (X) | zex.dog/tw | main page |
+| Twitch | zex.dog/twitch | main page |
+| Twitter AD | zex.dog/ad | After Dark |
+| Bluesky | zex.dog/bsky | After Dark |
+| Telegram | zex.dog/tg | After Dark |
+| QR code (zex.dog/qr) | – | After Dark |
