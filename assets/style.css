@@ -435,3 +435,14 @@ body {
   height: 1px;
   background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
 }
+
+/* 18+ links: pink-tinted glass + 🔞 badge so they stand out at a glance */
+.link.adult {
+  background: linear-gradient(90deg, rgba(255, 47, 120, 0.28), rgba(40, 6, 30, 0.45) 70%);
+  border-color: rgba(255, 79, 139, 0.55);
+  box-shadow: inset 3px 0 0 #ff2f78;
+}
+.link.adult .sub { color: rgba(255, 214, 230, 0.85); }
+.r18 { font-size: 0.95em; margin-right: 2px; }
+.section-18 { color: #ffd0e2; margin-top: 18px; }
+.section-18::before, .section-18::after { background: linear-gradient(90deg, transparent, rgba(255, 79, 139, 0.7), transparent); }
