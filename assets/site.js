@@ -59,3 +59,43 @@
     document.documentElement.classList.add("unlocked");
   });
 })();
+
+// Featured card: hides itself after its data-until date (YYYY-MM-DD).
+(function () {
+  var f = document.querySelector(".featured[data-until]");
+  if (!f) return;
+  var until = new Date(f.getAttribute("data-until") + "T23:59:59");
+  if (!isNaN(until) && new Date() > until) f.hidden = true;
+})();
+
+// LIVE badge: checks Twitch; TikTok is marked live at the same time.
+(function () {
+  var els = document.querySelectorAll("[data-live]");
+  if (!els.length || !window.fetch) return;
+  function check() {
+    fetch("https://decapi.me/twitch/uptime/zexoreus", { cache: "no-store" })
+      .then(function (r) { return r.ok ? r.text() : ""; })
+      .then(function (t) {
+        var live = /\b\d+\s+(second|minute|hour|day)s?\b/i.test(t) && !/offline|error|not found/i.test(t);
+        els.forEach(function (el) {
+          el.classList.toggle("is-live", live);
+          var liveHref = el.getAttribute("data-live-href");
+          if (liveHref) {
+            if (!el.dataset.normalHref) el.dataset.normalHref = el.getAttribute("href");
+            el.setAttribute("href", live ? liveHref : el.dataset.normalHref);
+          }
+        });
+      })
+      .catch(function () {});
+  }
+  check();
+  setInterval(function () { if (!document.hidden) check(); }, 120000);
+})();
+
+// QR page: keep the screen awake while it's showing.
+(function () {
+  if (!document.querySelector(".qr-page") || !("wakeLock" in navigator)) return;
+  function lock() { navigator.wakeLock.request("screen").catch(function () {}); }
+  lock();
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) lock(); });
+})();

@@ -446,3 +446,108 @@ body {
 .r18 { font-size: 0.95em; margin-right: 2px; }
 .section-18 { color: #ffd0e2; margin-top: 18px; }
 .section-18::before, .section-18::after { background: linear-gradient(90deg, transparent, rgba(255, 79, 139, 0.7), transparent); }
+
+/* ---------- Live badge (Twitch + TikTok) ---------- */
+.live-pill {
+  display: none;
+  margin-left: 8px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  vertical-align: 2px;
+  color: #fff;
+  background: #ff2d55;
+  box-shadow: 0 0 12px rgba(255, 45, 85, 0.8);
+}
+.link.is-live .live-pill { display: inline-block; }
+.link.is-live {
+  border-color: rgba(255, 45, 85, 0.85);
+  animation: livePulse 1.8s ease-in-out infinite;
+}
+@keyframes livePulse {
+  0%, 100% { box-shadow: 0 0 0 1px rgba(255, 45, 85, 0.5), 0 0 14px rgba(255, 45, 85, 0.35); }
+  50%      { box-shadow: 0 0 0 1px rgba(255, 45, 85, 0.9), 0 0 28px rgba(255, 45, 85, 0.6); }
+}
+
+/* ---------- Featured card ---------- */
+.featured {
+  display: block;
+  margin: 0 0 16px;
+  border-radius: 20px;
+  overflow: hidden;
+  text-decoration: none;
+  color: var(--text);
+  background: var(--glass);
+  border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
+  box-shadow: 0 10px 34px color-mix(in srgb, var(--accent-2) 30%, transparent);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  animation: rise 0.55s cubic-bezier(.2,.8,.2,1) both;
+  transition: transform 0.15s ease;
+}
+.featured:active { transform: scale(0.98); }
+.featured[hidden] { display: none; }
+.featured-thumb { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #12051f; }
+.featured-body { display: flex; flex-direction: column; gap: 3px; padding: 12px 16px 14px; }
+.featured-kicker {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.featured-title { font-size: 1.08rem; font-weight: 700; line-height: 1.3; }
+
+/* ---------- QR page ---------- */
+.qr-page { justify-content: center; align-items: center; text-align: center; gap: 18px; }
+.qr-card {
+  width: min(100%, 360px);
+  padding: 22px 22px 20px;
+  border-radius: 28px;
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 0 50px color-mix(in srgb, var(--accent-2) 35%, transparent);
+}
+.qr-box {
+  position: relative;
+  padding: 14px;
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: 0 0 0 4px var(--accent), 0 0 0 8px color-mix(in srgb, var(--accent-2) 70%, transparent);
+}
+.qr-code { display: block; width: 100%; height: auto; }
+.qr-avatar {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 22%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 4px solid #fff;
+  background: radial-gradient(circle at 50% 30%, #4a2a7a, #1c0933 80%);
+  object-fit: cover;
+}
+.qr-handle { margin: 20px 0 2px; font-size: 1.6rem; font-weight: 800; }
+.qr-url { margin: 0; font-size: 1.05rem; color: var(--accent); font-weight: 600; letter-spacing: 0.04em; }
+.qr-hint { margin: 0; color: var(--text-soft); font-size: 0.9rem; }
+
+/* ---------- 404 ---------- */
+.lost { justify-content: center; align-items: center; text-align: center; }
+.lost-paw {
+  width: 84px;
+  height: 84px;
+  margin: 0 auto 8px;
+  background: var(--accent);
+  -webkit-mask: url("/assets/img/paw.svg") center / contain no-repeat;
+  mask: url("/assets/img/paw.svg") center / contain no-repeat;
+  animation: sniff 1.6s ease-in-out infinite;
+}
+@keyframes sniff { 0%, 100% { transform: rotate(-10deg); } 50% { transform: rotate(10deg) translateY(-4px); } }
+.lost h1 { margin: 10px 0 6px; font-size: 1.9rem; }
+.lost p { margin: 0 auto 24px; max-width: 28ch; color: var(--text-soft); line-height: 1.45; }
+.lost .btn { max-width: 280px; margin: 0 auto; }
