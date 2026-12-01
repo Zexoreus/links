@@ -1,4 +1,35 @@
 (function () {
+  var reduced = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Floating paw prints in the background.
+  var paws = document.querySelector(".paws");
+  if (paws && !reduced) {
+    for (var i = 0; i < 9; i++) {
+      var p = document.createElement("i");
+      var size = 14 + Math.random() * 18;
+      p.style.left = Math.random() * 100 + "%";
+      p.style.width = p.style.height = size + "px";
+      p.style.animationDuration = 14 + Math.random() * 14 + "s";
+      p.style.animationDelay = -Math.random() * 28 + "s";
+      p.style.setProperty("--r", (Math.random() * 60 - 30) + "deg");
+      paws.appendChild(p);
+    }
+  }
+
+  // A paw print pops wherever you tap (not on buttons).
+  if (!reduced) {
+    document.addEventListener("pointerdown", function (e) {
+      if (e.target.closest("a, button")) return;
+      var t = document.createElement("div");
+      t.className = "tap-paw";
+      t.style.left = e.clientX + "px";
+      t.style.top = e.clientY + "px";
+      t.style.setProperty("--r", (Math.random() * 50 - 25) + "deg");
+      document.body.appendChild(t);
+      setTimeout(function () { t.remove(); }, 950);
+    });
+  }
+
   // Share button: native share sheet on phones, copy-to-clipboard elsewhere.
   var toast = document.querySelector(".toast");
   function showToast(msg) {
@@ -23,11 +54,8 @@
   var gate = document.querySelector(".gate");
   if (!gate) return;
   var KEY = "zex-18-ok";
-  function unlock() { document.documentElement.classList.add("unlocked"); }
-  try { if (localStorage.getItem(KEY) === "1") unlock(); } catch (e) {}
-  var yes = gate.querySelector("[data-confirm]");
-  yes.addEventListener("click", function () {
+  gate.querySelector("[data-confirm]").addEventListener("click", function () {
     try { localStorage.setItem(KEY, "1"); } catch (e) {}
-    unlock();
+    document.documentElement.classList.add("unlocked");
   });
 })();
