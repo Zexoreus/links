@@ -12,3 +12,7 @@ Open the page file, find the `EDIT LINKS HERE` comment, and change the `href`.
 
 ## Analytics
 GoatCounter: https://zexoreus.goatcounter.com
+
+## Cache busting
+After changing `assets/style.css` or `assets/site.js`, bump the `?v=` value on their
+`<link>`/`<script>` tags in both pages so phones don't keep the old copy.
