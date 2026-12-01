@@ -24,7 +24,7 @@ Each one forwards to the page and tags the visit in GoatCounter's "Top referrers
 |---|---|---|
 | YouTube | zex.dog/yt | main page |
 | TikTok | zex.dog/tt | main page |
-| Instagram | zex.dog/ig | main page |
+| Instagram | zex.dog/ig | After Dark |
 | Twitter (X) | zex.dog/tw | main page |
 | Twitch | zex.dog/twitch | main page |
 | Twitter AD | zex.dog/ad | After Dark |
